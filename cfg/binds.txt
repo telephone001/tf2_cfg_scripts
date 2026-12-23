@@ -1,0 +1,174 @@
+alias canceltaunt "removecond 7"
+alias stealthenable "addcond 51; addcond 66"
+alias stealthdisable "removecond 51; removecond 66"
+alias spawnexplosivebarrel "prop_physics_create props_c17/oildrum001_explosive"
+alias ap-sap voice "build 3 0"
+alias click "pda_click"
+alias boom "ent_create npc_handgrenade"
+alias sentryclear "ent_remove_all obj_sentrygun"
+alias erase "impulse 203"
+alias dancebot "bot_command all taunt"
+alias regime "bot_mirror all"
+alias secret "sm_goto engi01"
+
+mp_disable_respawn_times 1   
+
+ent_create item_teamflag GameType 3 TeamNum 0 flag_model     add prop name to this command to make it an intel
+
+2fort props:
+models/props_2fort/telephone001.mdl
+models/props_2fort/cow001_reference.mdl
+models/props_2fort/coffeepot.mdl
+models/props_2fort/fire_extinguisher.mdl
+models/props_2fort/metalbucket001.mdl
+models/props_2fort/weathervane001.mdl
+models/props_2fort/frog.mdl
+
+models/player/items/medic/medic_ttg_max.mdl
+models/player/items/medic/hat_first_nr.mdl
+models/player/items/medic/hat_second_nr.mdl
+models/player/items/medic/hat_third_nr.mdl
+
+https://gist.github.com/Codingale/492a5ec66089d26c87b6aa12cf4d1baf full prop list for ent_create prop_dynamic
+
+ent_create prop_dynamic model       command for making stuff
+solid 6 or 2 at the end for solid
+
+https://pastebin.com/5rtUcat0 is prop list for prop_dynamic_create or prop_physics_create
+
+https://gist.github.com/Avaray/f1409944ede4cc4bcf71       list of entities to try
+
+ent_create info_particle_system start_active 1 effect_name {any}
+
+https://developer.valvesoftware.com/wiki/List_of_TF2_Particles list of particles
+
+https://gamebanana.com/tuts/12654 tutorial commands
+
+https://maurits.tv/data/garrysmod/wiki/wiki.garrysmod.com/index82eb.html     list of tf2 sound you must do ent_create ambient_generic message (file) health 100
+
+https://steamcommunity.com/sharedfiles/filedetails/?id=187038852       unusual effect particles
+
+how to make a laughtrack:
+
+alias laugh1 "ent_create ambient_generic message vo/scout_laughlong02.wav health 1000 present 0; ent_create ambient_generic message vo/pyro_laughlong01.wav health 1000 present 0; ent_create ambient_generic message vo/medic_laughlong01.wav health 1000 present 0"
+alias laugh2 "ent_create ambient_generic message vo/demoman_laughlong02.wav health 1000 present 0; ent_create ambient_generic message vo/spy_laughlong01.wav health 1000 present 0; ent_create ambient_generic message vo/engineer_laughlong02.wav health 1000 present 0"
+alias laugh3 "ent_create ambient_generic message vo/heavy_laughterbig01.wav health 1000 present 0; ent_create ambient_generic message vo/sniper_laughlong02.wav health 1000 present 0; ent_create ambient_generic message vo/soldier_laughlong01.wav health 1000 present 0"
+bind (key) "laugh1; laugh2; laugh3; wait 1800; ent_remove_all ambient_generic"
+
+
+https://steamcommunity.com/groups/HL2CC/discussions/0/1761356057425575764/            engineer sequences
+
+clearing commands:
+attribute trigger remover:      ent_remove_all trigger_add_or_remove_tf_player_attributes
+Fish and fish pool remover:       ent_remove_all func_fish_pool; wait 70; ent_remove_all fish
+
+movedir for funcs uses yaw pitch and roll. 
+
+tr_walkway *props
+*1,*2,*3,*4: spawn room glass door
+*70: wheel dial
+*123: teleporter sign
+*150: good hitbox size
+*349: sentry room builder
+*260: plus sign
+*300: arrow
+*30: stop sign
+*187: launch pad cover
+*193: ramp
+*206: platform
+*242: launch pad effect
+*258: strange stone platform
+*352: sentry room placer arrow
+*358: tall sentry room block
+*359: small sentry room block
+
+THE HOLY COMMANDS
+
+Logic relays add inputs to entities
+ent_create logic_relay onspawn "(prop1),setparent,(prop2)" onspawn "!self,kill"          parent entities
+
+ent_keyvalue !self targetname telephone             targetname self
+
+the effects have to be 129 for the model change command
+ent_create logic_relay onspawn "prop1,setparent,prop2" onspawn "prop1,setparentattachment,head,0.01" onspawn "!self,kill"
+ent_create logic_relay onspawn "prop2,setparent,baseprop" onspawn "prop2,setparentattachment,head,0.01" onspawn "!self,kill"
+
+ent_create logic_relay onspawn "egg,addoutput,solid 2" onspawn "egg,addoutput,maxs 100 100 100" onspawn "egg,addoutput,mins -100 -100 -100" onspawn "!self,kill"      maxes and mins for bounding box
+
+ent_create game_text effect 2 message "engi01" spawnflags 1 color "0 255 0" color2 "255 0 0" fadein 0.2 fadeout 0.2 fxtime 1 holdtime 1.10 x -1 y -1 channel 1 targetname textbilly; 
+ent_create logic_relay onspawn "textbilly,display" onspawn "!self,kill"
+
+ent_remove_all tf_logic_mann_vs_machine;ent_remove_all tf_gamerules mvm; wait 10; ent_create tf_gamerules ctf  turn mvm into ctf
+
+OnTrigger ent,addoutput,Onuser1 !activator:kill      to add an output 
+ 
+outputs can be added right on entities
+
+attachments:
+eyes
+righteye
+lefteye
+back_lower
+foot_R
+foot_L
+partyhat 
+head
+eyeglow_R
+eyeglow_L
+effect_hand_R
+effect_hand_L
+flag
+prop_bone
+prop_bone_1
+prop_bone_2
+prop_bone_3
+prop_bone_4
+prop_bone_5
+prop_bone_6    
+
+env_spritetrail uses these sprites:
+sprites\arrow.vmt
+sprites\bucket_flamethrower_blue.vmt
+sprites\healbeam_blue.vmt
+sprites\redglow1.vmt
+sprites/laserbeam.spr
+
+ent_create logic_measure_movement targetname movementtarget MeasureTarget gamer MeasureReference gamerprop Target gamerprop TargetReference gamerprop
+
+funbinds: 
+permenant bonk trap:    ent_create trigger_stun stun_type 1 stun_effects 1 stun_duration 65752 model *150 targetname stun01 spawnflags 1 stun_type 1
+Ghost scare:     ent_create trigger_stun stun_type 1 stun_effects 1 stun_duration 5 model *5 targetname spok spawnflags 1 stun_type 2; wait 80; ent_remove spok
+croc trap:     ent_create func_croc model *150 spawnflags 1
+croc instant:     ent_create func_croc model *150 targetname cr()k spawnflags 1; wait 80; ent_remove_all cr()k
+small man trap:	    ent_create trigger_add_or_remove_tf_player_attributes spawnflags 1 add_or_remove 0 model *5 targetname attr1 attribute_name "torso scale" value 0 duration 999999
+MERASMUS ZONE TRAP:       ent_Create trigger_add_tf_player_condition condition 54 spawnflags 1 model *150 duration -1
+bomb head trap:        ent_Create trigger_add_tf_player_condition condition 53 spawnflags 1 model *150 duration 10
+spell:         ent_create tf_projectile_lightningorb
+yeti sound and anim:         ent_create prop_dynamic model models\player\items\taunts\yeti\yeti.mdl modelscale 0 defaultanim taunt_yeti
+Archer boss:          tf_bot_npc_archer_health 9999; tf_bot_npc_archer_shoot_interval 0; ent_create bot_npc_archer skin 4 modelscale 2
+bread projectile:         ent_create tf_projectile_throwable_brick
+demo bomb:            ent_create tf_generic_bomb targetname fart model models/player/demo.mdl skin 1 friendlyfire 1 damage 999 radius 300 explode_particle     bonzo_vomit_blue explode_particle     fireSmoke_collumn_mvmAcres
+demo bomb instant:           ent_Create simple_bot modelscale 0.01 targetname "egg"; ent_create prop_dynamic model models/player/demo.mdl defaultanim taunt_laugh explodedamage 450 exploderadius 300 health 100 solid 2 spawnflags 16 "eggg"; ent_create logic_relay onspawn"eggg,setparent,egg" onspawn"!self,kill"
+demo laugh:              ent_create ambient_generic message vo/demoman_laughlong02.wav health 1000 targetname laUgh; wait 1700; ent_remove laUgh
+pill transformation trap:         ent_create trigger_add_or_remove_tf_player_attributes spawnflags 1 add_or_remove 0 model *5 targetname attr1 attribute_name "use large smoke explosion" value 300 duration 999999
+shoot rate trap:               ent_create trigger_add_or_remove_tf_player_attributes spawnflags 1 add_or_remove 0 model *5 targetname attr1 attribute_name "fire rate bonus" value -300 duration 999999
+prop rotate:         ent_rotate 90
+random platform:        ent_create func_button model *349 lip -5500 speed 400 spawnflags 256 origin "0 3000 0" rendercolor "4 255 4" movedir "0 -90 0" delay 50
+spinning toggle wheel:          ent_create func_door_rotating speed 5000 model *70 spawnflags 1184 setlocalorigin "0 0 0" distance -99999 dmg 1 targetname wheel
+little launch pad:            ent_create func_conveyor model *5 speed 10020 movedir "0 90 0"
+Yeti flock in sentry room:               ent_create func_fish_pool max_range 999 fish_count 20 model models\player\items\taunts\yeti\yeti.mdl origin "1270 3880 -712.5"
+skeleton king:                        ent_create tf_zombie_spawner targetname zomb_spawner zombie_type 1; wait 100; ent_create logic_relay onspawn "zomb_spawner,enable" onspawn "!self,kill,,0.02"; wait 100; ent_remove zomb_spawner
+conga demo:                         ent_create simple_bot targetname "game" modelscale 0; ent_create prop_dynamic model models/player/demo.mdl skin 1 defaultanim taunt_conga targetname "demo"; ent_create logic_relay onspawn"demo,setparent,game" onspawn"!self,kill"
+tr_walkway pyro overlord:            ent_create logic_relay onspawn "spawn_abomination,SetValueTest,1,0,-1" onspawn "!self,kill"
+pain duck:              ent_create tf_bonus_duck_pickup targetname "duckthing" onplayertouch "!activator,speakresponseconcept,halloweenlongfall" onplayertouch "!activator,IgnitePlayer"
+merasmus teller:            ent_create halloween_fortune_teller angles "0 90 0" targetname "poord"; wait 10; ent_create logic_relay onspawn "poord,StartFortuneTelling" onspawn "!self,kill"
+darkness light:               ent_create light_dynamic distance 20000 brightness 300 style 1 _light "0 0 0 255"
+mvm mode:              ent_create tf_logic_mann_vs_machine; ent_Create tf_gamerules mvm
+vgui base:            ent_create vgui_screen targetname amog overlaymaterial emotes/bigchungus height 64 width 64 angles "0 180 0"
+headcrab:           ent_create monster_generic model models\headcrab.mdl targetname crab target food
+
+ent_create logic_timer ontimer "windtarget,addoutput,basevelocity 0 -30 -2" refiretime 0.01 targetname thewind
+
+condump for powerful console reading
+
+basevelocity is powerful keyvalue
